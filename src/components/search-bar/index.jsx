@@ -1,6 +1,7 @@
 import { Search, Loader2 } from "lucide-react";
 import styles from "./search-bar.module.scss";
 import QuickAccess from "./quick-access";
+import KeyboardAccess from "../keyboard-access";
 
 const SearchBar = ({ isLoading, isExpanded, onClear, ...rest }) => {
   return (
@@ -13,6 +14,7 @@ const SearchBar = ({ isLoading, isExpanded, onClear, ...rest }) => {
         )}
 
         <input
+          id="search-input"
           type="text"
           placeholder="Searching is easier..."
           className={styles.search_input}
@@ -29,6 +31,8 @@ const SearchBar = ({ isLoading, isExpanded, onClear, ...rest }) => {
           )}
         </div>
       </div>
+
+      <KeyboardAccess />
     </div>
   );
 };

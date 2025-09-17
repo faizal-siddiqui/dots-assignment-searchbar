@@ -4,3 +4,9 @@
   max-height: 500px;
   padding: 16px 0px;
 }
+
+@media (max-width: 768px) {
+  .search_results {
+    max-height: calc(100vh - 170px);
+  }
+}

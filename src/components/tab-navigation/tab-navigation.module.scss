@@ -23,19 +23,18 @@
       transition: all 0.4s ease;
       border-bottom: 2px solid transparent;
 
-      &.active {
-        border-bottom-color: #000;
-      }
-
-      &.active .tab-label {
-        color: #000;
-        font-weight: 500;
-      }
-
       .tab_label {
         font-size: 14px;
         color: #6b7280;
         font-weight: 400;
+      }
+
+      &.active {
+        border-bottom-color: #000;
+
+        .tab_label {
+          color: #000;
+        }
       }
     }
   }
@@ -66,6 +65,17 @@
       svg {
         transform: rotate(90deg); // or 180deg for full flip
       }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .tab_navigation {
+    .tabs_container {
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin; // for Firefox
+      -ms-overflow-style: none; // for Internet Explorer and Edge
     }
   }
 }

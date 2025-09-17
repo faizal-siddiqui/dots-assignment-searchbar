@@ -2,7 +2,7 @@ import styles from "./search-result-skeleton.module.scss";
 
 const SearchResultItemSkeleton = () => {
   return (
-    <div className={`${styles.search_result_item} ${styles.skeleton}`}>
+    <div className={`${styles.skeleton}`}>
       <div className={styles.item_avatar}>
         <div className={styles.skeleton_avatar}></div>
       </div>

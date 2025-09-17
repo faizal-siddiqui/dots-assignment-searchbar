@@ -56,7 +56,7 @@
     }
 
     .item_icon {
-      color: #6b7280;
+      color: #fee7ce;
       // background-color: #f3f4f6;
       // padding: 10px;
       // border-radius: 8px;
@@ -75,6 +75,11 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+
+      .highlight {
+        background-color: rgba(255, 219, 100, 0.952);
+        font-weight: bold;
+      }
     }
 
     .item_details {

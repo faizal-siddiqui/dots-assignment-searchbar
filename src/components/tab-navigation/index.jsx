@@ -12,49 +12,8 @@ import { useState } from "react";
 import SettingsDropdown from "../settings-dropdown";
 import AnimatedCounter from "../../ui/animation-counter";
 
-const TabNavigation = ({
-  tabs,
-  setTabs,
-  activeTab,
-  onTabChange,
-  searchResults,
-}) => {
+const TabNavigation = ({ tabs, setTabs, activeTab, onTabChange }) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-
-  // const getCounts = () => {
-  //   if (!searchResults)
-  //     return { all: 0, files: 0, people: 0, chats: 0, lists: 0 };
-
-  //   const files = searchResults.filter((item) => item.type === "file").length;
-  //   const people = searchResults.filter(
-  //     (item) => item.type === "person"
-  //   ).length;
-  //   const chats = 100;
-  //   const lists = 0;
-
-  //   return {
-  //     all: searchResults.length,
-  //     files,
-  //     people,
-  //     chats,
-  //     lists,
-  //   };
-  // };
-
-  // const counts = getCounts();
-
-  // const tabs = [
-  //   { id: "all", label: "All", count: counts.all },
-  //   { id: "files", label: "Files", count: counts.files, icon: Paperclip },
-  //   { id: "people", label: "People", count: counts.people, icon: Users },
-  //   {
-  //     id: "chats",
-  //     label: "Chats",
-  //     count: counts.chats,
-  //     icon: MessageCircleCode,
-  //   },
-  //   { id: "lists", label: "Lists", count: counts.lists, icon: ListCollapse },
-  // ];
 
   return (
     <div className={styles.tab_navigation}>
@@ -63,17 +22,20 @@ const TabNavigation = ({
           .filter((tab) => tab.enabled) // show only enabled tabs
           .map((tab) => {
             const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 className={`${styles.tab_button} ${
-                  activeTab === tab.id ? styles.active : ""
+                  isActive ? styles.active : ""
                 }`}
                 onClick={() => onTabChange(tab.id)}
               >
-                {Icon && <Icon size={16} />}
+                {Icon && (
+                  <Icon size={16} color={isActive ? "#000" : "#6b7280"} />
+                )}
                 <span className={styles.tab_label}>{tab.label}</span>
-                <AnimatedCounter value={tab.count || 0} />
+                <AnimatedCounter value={tab.count || 0} duration={200} />
               </button>
             );
           })}

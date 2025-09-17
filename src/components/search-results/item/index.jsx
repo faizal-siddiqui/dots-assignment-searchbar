@@ -9,7 +9,7 @@ import {
 import styles from "./search-result-item.module.scss";
 import { TABS_TYPES } from "../../../data";
 
-const SearchResultItem = ({ item }) => {
+const SearchResultItem = ({ item, searchValue }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopyLink = (e) => {
@@ -44,7 +44,19 @@ const SearchResultItem = ({ item }) => {
       </div>
 
       <div className={styles.item_content}>
-        <div className={styles.item_name}>{item.name}</div>
+        <div className={styles.item_name}>
+          {item.name
+            .split(new RegExp(`(${searchValue})`, "gi"))
+            .map((part, index) =>
+              part.toLowerCase() === searchValue.toLowerCase() ? (
+                <span key={index} className={styles.highlight}>
+                  {part}
+                </span>
+              ) : (
+                part
+              )
+            )}
+        </div>
         <div className={styles.item_details}>{item.details}</div>
       </div>
 

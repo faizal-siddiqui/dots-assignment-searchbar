@@ -1,7 +1,12 @@
-// Skeleton loader styles
 .skeleton {
   pointer-events: none;
-  padding: 12px 14px;
+  padding: 12px 0;
+  display: flex;
+  gap: 12px; // spacing between avatar and content
+
+  .item_avatar {
+    flex-shrink: 0; // prevent shrinking
+  }
 
   .skeleton_avatar {
     width: 40px;
@@ -12,13 +17,24 @@
     animation: shimmer 1.4s ease infinite;
   }
 
-  .skeleton_line {
-    height: 12px;
-    border-radius: 6px;
-    margin-top: 6px;
-    background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s linear infinite;
+  .item_content {
+    flex: 1; // take remaining space
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .skeleton_line {
+      height: 12px;
+      border-radius: 6px;
+      margin-top: 6px;
+      background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s linear infinite;
+
+      &:first-child {
+        margin-top: 0; // remove top margin for first line
+      }
+    }
   }
 }
 

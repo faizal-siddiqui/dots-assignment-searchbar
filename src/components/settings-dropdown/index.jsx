@@ -4,7 +4,6 @@ import { TABS_TYPES } from "../../data";
 
 // SettingsDropdown Component
 const SettingsDropdown = ({ tabs, setTabs, isOpen, onClose }) => {
-  console.log(tabs, setTabs, isOpen, onClose);
   if (!isOpen) return null;
 
   return (
