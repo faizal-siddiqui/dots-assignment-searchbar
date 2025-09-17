@@ -1,0 +1,29 @@
+.toggle_switch {
+  width: 40px;
+  height: 22px;
+  background-color: #d1d5db;
+  border-radius: 11px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  .toggle_handle {
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &.enabled {
+    background-color: #000;
+
+    .toggle_handle {
+      transform: translateX(18px);
+    }
+  }
+}
